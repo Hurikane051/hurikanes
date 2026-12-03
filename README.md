@@ -1,1 +1,1 @@
-# huriknes
+# hurikanes
