@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hurikane's | Fire-Grilled Kitchen & Storm Cocktails</title>
+<meta name="description" content="Hurikane's: wood-fired grill, bold flavors and storm-inspired cocktails. Reserve your table today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1115;
+    --ink-2:#171a21;
+    --card:#1d212a;
+    --line:#2b303b;
+    --text:#f2ede4;
+    --muted:#a9a396;
+    --fire:#ff5a1f;
+    --ember:#ffb020;
+    --storm:#3aa7c9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .eyebrow{
+    font-family:'Playfair Display',serif;font-style:italic;
+    color:var(--ember);font-size:1.15rem;margin-bottom:10px;display:block
+  }
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:999px;
+    font-weight:700;letter-spacing:.03em;border:2px solid transparent;
+    transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;font-size:1rem;font-family:inherit
+  }
+  .btn-fire{background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0d00;box-shadow:0 10px 30px -10px rgba(255,90,31,.7)}
+  .btn-fire:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,90,31,.9)}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
+
+  /* NAV */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(15,17,21,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06)
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+  .logo span{color:var(--fire)}
+  .logo svg{width:28px;height:28px}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a.link{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav a.link:hover{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;display:grid;align-items:center;position:relative;overflow:hidden;
+    padding:120px 0 80px;
+    background:
+      radial-gradient(900px 500px at 85% 10%,rgba(58,167,201,.22),transparent 60%),
+      radial-gradient(800px 600px at 10% 100%,rgba(255,90,31,.28),transparent 60%),
+      var(--ink);
+  }
+  .hero::before{ /* swirling storm rings */
+    content:"";position:absolute;right:-180px;top:50%;width:760px;height:760px;transform:translateY(-50%);
+    border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 36px,rgba(255,255,255,.045) 37px 38px);
+    animation:spin 60s linear infinite;
+    mask-image:radial-gradient(circle,#5f2f2f 40%,transparent 70%);
+    -webkit-mask-image:radial-gradient(circle,#5f2f2f 40%,transparent 70%);
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .hero-inner{position:relative;max-width:700px}
+  .hero h1{font-size:clamp(4rem,12vw,9rem);margin:10px 0 18px}
+  .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--fire),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:34px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .badges{display:flex;gap:28px;margin-top:56px;flex-wrap:wrap}
+  .badge strong{display:block;font-family:'Bebas Neue';font-size:2rem;color:var(--ember);letter-spacing:.05em}
+  .badge span{color:var(--muted);font-size:.85rem}
+
+  /* SECTIONS */
+  section{padding:100px 0}
+  .sec-head{margin-bottom:48px;max-width:620px}
+  .sec-head h2{font-size:clamp(2.4rem,6vw,4rem)}
+  .sec-head p{color:var(--muted);margin-top:14px}
+
+  /* ABOUT */
+  .about{background:var(--ink-2)}
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about-visual{
+    aspect-ratio:4/5;border-radius:var(--radius);position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 80%,var(--fire),transparent 55%),
+      radial-gradient(circle at 75% 20%,var(--storm),transparent 55%),
+      #14171d;
+    border:1px solid var(--line);
+    display:grid;place-items:center
+  }
+  .about-visual svg{width:46%;opacity:.95;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+  .about-visual figcaption{
+    position:absolute;left:20px;bottom:20px;right:20px;
+    background:rgba(15,17,21,.75);backdrop-filter:blur(8px);
+    padding:14px 18px;border-radius:12px;font-family:'Playfair Display',serif;font-style:italic;color:var(--text)
+  }
+
+  /* MENU */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .tab{
+    padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);
+    font:inherit;font-weight:500;cursor:pointer;transition:.2s
+  }
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--text);color:var(--ink);border-color:var(--text)}
+  .menu-grid{display:none;grid-template-columns:repeat(2,1fr);gap:18px}
+  .menu-grid.active{display:grid}
+  .dish{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+    transition:transform .2s,border-color .2s
+  }
+  .dish:hover{transform:translateY(-3px);border-color:var(--fire)}
+  .dish-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .dish h3{font-size:1.6rem}
+  .price{font-family:'Bebas Neue';font-size:1.5rem;color:var(--ember);letter-spacing:.05em;white-space:nowrap}
+  .dish p{color:var(--muted);font-size:.95rem;margin-top:8px}
+  .tag{display:inline-block;margin-top:10px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--storm);border:1px solid rgba(58,167,201,.4);border-radius:999px;padding:2px 10px}
+  .tag.hot{color:var(--fire);border-color:rgba(255,90,31,.5)}
+
+  /* SPECIAL */
+  .special{
+    background:
+      linear-gradient(120deg,rgba(255,90,31,.18),rgba(58,167,201,.14)),
+      var(--ink-2);
+    border-block:1px solid var(--line)
+  }
+  .special-box{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+  .special h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+  .special p{color:var(--muted);max-width:520px;margin-top:12px}
+
+  /* REVIEWS */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .stars{color:var(--ember);letter-spacing:3px;margin-bottom:12px}
+  .review p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem}
+  .review small{display:block;margin-top:16px;color:var(--muted)}
+
+  /* VISIT */
+  .visit{background:var(--ink-2)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .info-block{margin-bottom:28px}
+  .info-block h3{font-size:1.5rem;color:var(--ember);margin-bottom:8px}
+  .info-block p,.info-block li{color:var(--muted);list-style:none}
+  .info-block li{display:flex;justify-content:space-between;max-width:300px;border-bottom:1px dashed var(--line);padding:6px 0}
+  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  form h3{font-size:2rem;margin-bottom:20px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase}
+  input,select{
+    width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--ink);color:var(--text);font:inherit;margin-bottom:16px
+  }
+  input:focus,select:focus{outline:2px solid var(--fire);outline-offset:1px}
+  form .btn{width:100%}
+  #formMsg{margin-top:14px;color:var(--ember);text-align:center;min-height:1.4em}
+
+  /* FOOTER */
+  footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .socials{display:flex;gap:20px}
+  .socials a:hover{color:var(--ember)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .hero::before{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:860px){
+    .burger{display:block}
+    nav ul{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s
+    }
+    nav ul.open{max-height:380px}
+    nav ul li{width:100%;padding:14px 20px;border-top:1px solid var(--line)}
+    .about-grid,.visit-grid,.menu-grid.active,.reviews-grid{grid-template-columns:1fr}
+    .about-visual{aspect-ratio:16/11}
+    section{padding:72px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Hurikane's home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .3 2 1.500 3 2.500 3C14 10 14 6 16 3Z" fill="#ff5a1f"/>
+        <path d="M16 15c.6 2.500 3 3.500 3 6.500a3 3 0 0 1-6 0c0-1.500.8-2.500 1.500-3.500.3 1 1 1.500 1.500 1.500-.3-1.500-.3-3 0-4.500Z" fill="#ffb020"/>
+      </svg>
+      <span>HURI</span>KANE'S
+    </a>
+    <nav aria-label="Main">
+      <ul id="navList">
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link current" href="menu.html">Menu</a></li>
+        <li><a class="link current" href="news.html">News</a></li>
+        <li><a class="link current" href="location.html">Location</a></li>
+        <li><a class="link current" href="contact.html">Contact</a></li>
+        <li><a class="btn btn-fire current" style="padding:9px 20px" href="reservation.html">Reserve</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">Fire-grilled kitchen &amp; storm cocktails</span>
+        <h1>Eat like<br>a <em>storm</em> is coming.</h1>
+        <p>Wood-fired meats, bold spice and cocktails that hit like a gale. Hurikane's is where big flavor meets good company.</p>
+        <div class="cta">
+          <a href="#reserve" class="btn btn-fire">Reserve a table</a>
+          <a href="#menu" class="btn btn-ghost">Explore the menu</a>
+        </div>
+        <div class="badges">
+          <div class="badge"><strong>Open Fire</strong><span>Every dish kissed by flame</span></div>
+          <div class="badge"><strong>Local Sourced</strong><span>Fresh, seasonal ingredients</span></div>
+          <div class="badge"><strong>Late Night</strong><span>Kitchen open till late</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <div class="sec-head" style="margin-bottom:24px"><h2>Born in the eye of the storm</h2></div>
+        <p>Hurikane's started with a simple idea: cook everything over real fire, season it fearlessly, and serve it like family. No fuss, no shortcuts, just big, honest flavor.</p>
+        <p>Our kitchen blends smoky grill traditions with bright, spicy accents, and our bar spins up cocktails named after the world's wildest weather. Come hungry, leave with a story.</p>
+        <a href="about.html" class="btn btn-ghost" style="margin-top:12px">See what's cooking</a>
+      </div>
+      <figure class="about-visual reveal">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="false">
+          <path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .3 2 1.500 3 2.500 3C14 10 14 6 16 3Z" fill="#ff5a1f"/>
+          <path d="M16 15c.6 2.500 3 3.500 3 6.500a3 3 0 0 1-6 0c0-1.500.8-2.500 1.500-3.500.3 1 1 1.500 1.500 1.500-.3-1.500-.3-3 0-4.500Z" fill="#ffb020"/>
+        </svg>
+        <figcaption>"Fire doesn't lie. Neither does good food."</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The menu</span>
+        <h2>Fresh off the flame</h2>
+        <p>A taste of what's on the grill. Ask your server about nightly specials.</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-tab="grill" role="tab">From the Grill</button>
+        <button class="tab" data-tab="sides" role="tab">Starters &amp; Sides</button>
+        <button class="tab" data-tab="drinks" role="tab">Storm Cocktails</button>
+        <button class="tab" data-tab="sweet" role="tab">Sweet Endings</button>
+      </div>
+
+      <div class="menu-grid active" id="grill">
+        <article class="dish"><div class="dish-top"><h3>Category 5 Ribeye</h3><span class="price">$34</span></div><p>300g dry-aged ribeye, charred over oak, finished with smoked chili butter.</p><span class="tag hot">Signature</span></article>
+        <article class="dish"><div class="dish-top"><h3>Hurricane Wings</h3><span class="price">$15</span></div><p>Twice-grilled wings tossed in a sweet-heat glaze with lime and toasted sesame.</p><span class="tag hot">Spicy</span></article>
+        <article class="dish"><div class="dish-top"><h3>Smokehouse Burger</h3><span class="price">$18</span></div><p>Double beef patty, aged cheddar, pickled onion and storm sauce on a brioche bun.</p></article>
+        <article class="dish"><div class="dish-top"><h3>Fire-Roasted Salmon</h3><span class="price">$26</span></div><p>Cedar-plank salmon with charred citrus, herb oil and grilled greens.</p></article>
+      </div>
+
+      <div class="menu-grid" id="sides">
+        <article class="dish"><div class="dish-top"><h3>Ember Corn</h3><span class="price">$8</span></div><p>Grilled street corn, lime crema, cotija and chili salt.</p><span class="tag">Vegetarian</span></article>
+        <article class="dish"><div class="dish-top"><h3>Gale Fries</h3><span class="price">$7</span></div><p>Crispy fries dusted with smoked paprika, served with garlic aioli.</p><span class="tag">Vegetarian</span></article>
+        <article class="dish"><div class="dish-top"><h3>Charred Greens</h3><span class="price">$9</span></div><p>Broccolini, garlic, lemon and toasted almonds, quick-seared over open flame.</p><span class="tag">Vegan</span></article>
+        <article class="dish"><div class="dish-top"><h3>Thunder Nachos</h3><span class="price">$13</span></div><p>Loaded with melted cheese, pickled jalapeño, pico and smoky pulled beef.</p></article>
+      </div>
+
+      <div class="menu-grid" id="drinks">
+        <article class="dish"><div class="dish-top"><h3>The Eye of the Storm</h3><span class="price">$12</span></div><p>Smoked rum, pineapple, lime and a whisper of chili. Calm center, wild finish.</p><span class="tag hot">House favorite</span></article>
+        <article class="dish"><div class="dish-top"><h3>Thunderclap</h3><span class="price">$11</span></div><p>Blue curaçao, gin, citrus and sparkling soda with a cloud of sugar foam.</p></article>
+        <article class="dish"><div class="dish-top"><h3>Cold Front</h3><span class="price">$7</span></div><p>Mint, cucumber, lime and ginger beer over crushed ice.</p><span class="tag">Zero-proof</span></article>
+        <article class="dish"><div class="dish-top"><h3>Windswept Lager</h3><span class="price">$6</span></div><p>Crisp local lager, served ice-cold on tap.</p></article>
+      </div>
+
+      <div class="menu-grid" id="sweet">
+        <article class="dish"><div class="dish-top"><h3>Molten Lava Cake</h3><span class="price">$10</span></div><p>Dark chocolate cake with a flowing center, served with vanilla bean ice cream.</p></article>
+        <article class="dish"><div class="dish-top"><h3>Grilled Pineapple</h3><span class="price">$9</span></div><p>Caramelized pineapple, coconut cream and toasted chili-lime crumble.</p><span class="tag">Vegan</span></article>
+        <article class="dish"><div class="dish-top"><h3>Chocolate Dipped Sunday</h3><span class="price">$4</span></div><p>Soft served ice cream dipped in chocolate.</p></article>
+        <article class="dish"><div class="dish-top"><h3>Triple Stacked Waffles</h3><span class="price">$4</span></div><p>Three waffles stacked, topped with ice cream and coverd with syrup.</p></article>
+      </div>
+      <br>
+      <div class="cta">
+      <a href="menu.html" class="btn btn-fire reveal">See more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL -->
+  <section class="special">
+    <div class="wrap special-box">
+      <div class="reveal">
+        <span class="eyebrow">Weekly special</span>
+        <h2>Storm Night Fridays</h2>
+        <p>Two cocktails for the price of one from 5 to 7 PM, plus a live DJ and a limited-run grill platter for sharing.</p>
+      </div>
+      <a href="#reserve" class="btn btn-fire reveal">Book your Friday</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Word on the wind</span>
+        <h2>What guests are saying</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review reveal"><img src="D:/GREGO/coding/hurikane's 2.0/HK/assets/images.jpg" alt = "generic profile picture" style="width:42px;height:42px;"><div class="stars">★★★★★</div><p>"The ribeye was unreal. Smoky, juicy, and that chili butter is dangerous."</p><small>David Kowalski</small></div>
+        <div class="review reveal"><img src="D:\GREGO\coding\hurikane's 2.0\HK\assets\P1.avif" alt = "generic profile picture" style="width:42px;height:42px;"><div class="stars">★★★★★</div><p>"Great vibe, even better cocktails. The Eye of the Storm is a must-order."</p><small>Gabriel Santos</small></div>
+        <div class="review reveal"><img src="D:\GREGO\coding\hurikane's 2.0\HK\assets/images (1).jpg" alt = "generic profile picture" style="width:42px;height:42px;"><div class="stars">★★★★★</div><p>"We came for a quick bite and stayed all night. Warm service, big flavor."</p><small>Chloe Bennett</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <span class="eyebrow">Come find us</span>
+        <div class="sec-head" style="margin-bottom:30px"><h2>Visit Hurikane's</h2></div>
+        <div class="info-block">
+          <h3>Address</h3>
+          <p>123 Sesame Street<br>Yadda City, 420420</p>
+        </div>
+        <div class="info-block">
+          <h3>Hours</h3>
+          <ul>
+            <li><span>Mon – Thu</span><span>11:00 – 22:00</span></li>
+            <li><span>Fri – Sat</span><span>11:00 – 00:00</span></li>
+            <li><span>Sunday</span><span>12:00 – 21:00</span></li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Contact</h3>
+          <p>-23 0202 0200 2020<br>hello@hurikanes.example</p>
+        </div>
+      </div>
+
+      <form id="reserve" class="reveal" aria-label="Reservation form">
+        <h3>Reserve a table</h3>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name" required>
+        <div class="row">
+          <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+          <div><label for="time">Time</label><input id="time" name="time" type="time" value="19:00" required></div>
+        </div>
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option>1</option><option selected>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7+</option>
+        </select>
+        <button class="btn btn-fire" type="submit">Request reservation</button>
+        <p id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Hurikane's. All rights reserved.</div>
+    <div class="socials">
+      <a href="instagram.com" aria-label="Instagram">Instagram</a>
+      <a href="facebook.com" aria-label="Facebook">Facebook</a>
+      <a href="tiktok.com" aria-label="TikTok">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => {
+    const open = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navList.classList.remove('open');
+    burger.setAttribute('aria-expanded', false);
+  }));
+
+  // Menu tabs
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.menu-grid').forEach(g => g.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Reservation form (front-end demo: connect to your booking system or backend)
+  const dateInput = document.getElementById('date');
+  dateInput.min = new Date().toISOString().split('T')[0];
+  document.getElementById('reserve').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    document.getElementById('formMsg').textContent =
+      `Thanks, ${f.name.value}! We've noted a table for ${f.guests.value} on ${f.date.value} at ${f.time.value}. We'll confirm shortly.`;
+    f.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

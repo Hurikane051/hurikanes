@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location | Hurikane's</title>
+<meta name="description" content="Find Hurikane's: address, opening hours, directions, parking and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1115;
+    --ink-2:#171a21;
+    --card:#1d212a;
+    --line:#2b303b;
+    --text:#f2ede4;
+    --muted:#a9a396;
+    --fire:#ff5a1f;
+    --ember:#ffb020;
+    --storm:#3aa7c9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .eyebrow{font-family:'Playfair Display',serif;font-style:italic;color:var(--ember);font-size:1.15rem;margin-bottom:10px;display:block}
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.03em;
+    border:2px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;font-size:1rem;font-family:inherit
+  }
+  .btn-fire{background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0d00;box-shadow:0 10px 30px -10px rgba(255,90,31,.7)}
+  .btn-fire:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,90,31,.9)}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,17,21,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06)
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+  .logo span{color:var(--fire)}
+  .logo svg{width:28px;height:28px}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a.link{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav a.link:hover,nav a.link.current{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+  /* HERO */
+  .page-hero{
+    padding:90px 0 70px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(800px 400px at 90% 0%,rgba(58,167,201,.2),transparent 60%),
+      radial-gradient(700px 400px at 0% 100%,rgba(255,90,31,.25),transparent 60%),
+      var(--ink);
+  }
+  .page-hero::before{
+    content:"";position:absolute;right:-200px;top:50%;width:620px;height:620px;transform:translateY(-50%);
+    border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 36px,rgba(255,255,255,.045) 37px 38px);
+    animation:spin 60s linear infinite;
+    mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+    -webkit-mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .page-hero .wrap{position:relative}
+  .page-hero h1{font-size:clamp(3.4rem,10vw,7rem);margin:6px 0 18px}
+  .page-hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--fire),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero p{color:var(--muted);max-width:540px;font-size:1.12rem}
+  .open-pill{
+    display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 18px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(29,33,42,.7);font-size:.92rem;font-weight:500
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+  .open-pill.open .dot{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+  .open-pill.closed .dot{background:var(--fire);box-shadow:0 0 0 4px rgba(255,90,31,.2)}
+
+  section{padding:80px 0}
+  .sec-head{margin-bottom:40px;max-width:620px}
+  .sec-head h2{font-size:clamp(2.4rem,6vw,4rem)}
+  .sec-head p{color:var(--muted);margin-top:14px}
+
+  /* FIND US */
+  .find{padding-top:20px}
+  .find-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:stretch}
+  .info-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+  .info-block{margin-bottom:26px}
+  .info-block:last-child{margin-bottom:0}
+  .info-block h3{font-size:1.5rem;color:var(--ember);margin-bottom:8px}
+  .info-block p{color:var(--muted)}
+  .hours li{list-style:none;display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:7px 0;color:var(--muted)}
+  .hours li.today{color:var(--text);font-weight:700}
+  .hours li.today span:last-child{color:var(--ember)}
+  .info-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+  /* MAP */
+  .map{
+    border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;position:relative;min-height:440px;
+    background:#12151b
+  }
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .map-placeholder{position:absolute;inset:0}
+  .map-placeholder svg{width:100%;height:100%;display:block}
+  .map-badge{
+    position:absolute;left:18px;bottom:18px;right:18px;
+    background:rgba(15,17,21,.85);backdrop-filter:blur(8px);border:1px solid var(--line);
+    padding:14px 18px;border-radius:12px;font-size:.88rem;color:var(--muted)
+  }
+  .map-badge strong{color:var(--text)}
+
+  /* GETTING HERE */
+  .here{background:var(--ink-2);border-block:1px solid var(--line)}
+  .here-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .here-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;
+    transition:transform .2s,border-color .2s
+  }
+  .here-card:hover{transform:translateY(-4px);border-color:var(--fire)}
+  .icon{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+    background:linear-gradient(135deg,rgba(255,90,31,.25),rgba(255,176,32,.15));font-size:1.4rem
+  }
+  .here-card h3{font-size:1.8rem;margin-bottom:10px}
+  .here-card p{color:var(--muted);font-size:.96rem}
+
+  /* FAQ */
+  .faq-list{max-width:780px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;transition:border-color .2s}
+  details[open]{border-color:var(--fire)}
+  summary{
+    list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:'Bebas Neue';font-size:1.8rem;color:var(--ember);line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 24px 22px;color:var(--muted)}
+
+  /* CTA */
+  .cta-band{
+    padding:80px 0;
+    background:linear-gradient(120deg,rgba(255,90,31,.18),rgba(58,167,201,.14)),var(--ink-2);
+    border-block:1px solid var(--line)
+  }
+  .cta-box{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .cta-box h2{font-size:clamp(2.4rem,6vw,4rem)}
+  .cta-box p{color:var(--muted);margin-top:10px;max-width:480px}
+  .cta-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .note{margin-top:20px;color:var(--muted);font-size:.85rem}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .socials{display:flex;gap:20px}
+  .socials a:hover{color:var(--ember)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .page-hero::before{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:860px){
+    .burger{display:block}
+    nav ul{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s
+    }
+    nav ul.open{max-height:420px}
+    nav ul li{width:100%;padding:14px 20px;border-top:1px solid var(--line)}
+    .find-grid,.here-grid{grid-template-columns:1fr}
+    .map{min-height:340px}
+    section{padding:64px 0}
+    .page-hero{padding:60px 0 50px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="hurikanes.html" class="logo" aria-label="Hurikane's home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .3 2 1.500 3 2.500 3C14 10 14 6 16 3Z" fill="#ff5a1f"/>
+        <path d="M16 15c.6 2.500 3 3.500 3 6.500a3 3 0 0 1-6 0c0-1.500.8-2.500 1.500-3.500.3 1 1 1.500 1.500 1.500-.3-1.500-.3-3 0-4.500Z" fill="#ffb020"/>
+      </svg>
+      <span>HURI</span>KANE'S
+    </a>
+    <nav aria-label="Main">
+      <ul id="navList">
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link" href="menu.html">Menu</a></li>
+        <li><a class="link current" href="news.html">News</a></li>
+        <li><a class="link current" href="location.html">Location</a></li>
+        <li><a class="link current" href="contact.html">Contact</a></li>
+        <li><a class="btn btn-fire current" style="padding:9px 20px" href="reservation.html">Reserve</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Find us</span>
+      <h1>Follow the <em>smoke</em></h1>
+      <p>You'll smell us before you see us. Here's everything you need to find the fire, from hours to parking.</p>
+      <div class="open-pill" id="openPill"><span class="dot"></span><span id="openText">Checking hours…</span></div>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section class="find">
+    <div class="wrap find-grid">
+      <div class="info-card reveal">
+        <div class="info-block">
+          <h3>Address</h3>
+          <p>123 Your Street Name<br>Your City, Postal Code</p>
+        </div>
+        <div class="info-block">
+          <h3>Opening hours</h3>
+          <ul class="hours" id="hours">
+            <li data-day="1"><span>Monday</span><span>11:00 – 22:00</span></li>
+            <li data-day="2"><span>Tuesday</span><span>11:00 – 22:00</span></li>
+            <li data-day="3"><span>Wednesday</span><span>11:00 – 22:00</span></li>
+            <li data-day="4"><span>Thursday</span><span>11:00 – 22:00</span></li>
+            <li data-day="5"><span>Friday</span><span>11:00 – 00:00</span></li>
+            <li data-day="6"><span>Saturday</span><span>11:00 – 00:00</span></li>
+            <li data-day="0"><span>Sunday</span><span>12:00 – 21:00</span></li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Contact</h3>
+          <p>+00 000 0000 0000<br>hello@hurikanes.example</p>
+        </div>
+        <div class="info-actions">
+          <a class="btn btn-fire" href="https://www.google.com/maps/search/?api=1&query=Hurikane%27s" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-ghost" href="hurikanes.html#reserve">Reserve a table</a>
+        </div>
+      </div>
+
+      <div class="map reveal" id="map">
+        <!-- Replace this placeholder with your Google Maps embed:
+             <iframe src="YOUR_GOOGLE_MAPS_EMBED_URL" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Hurikane's"></iframe> -->
+        <div class="map-placeholder" aria-hidden="true">
+          <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="460" fill="#12151b"/>
+            <g stroke="#232833" stroke-width="2" fill="none">
+              <path d="M-10 90 L610 130"/><path d="M-10 250 L610 220"/><path d="M-10 380 L610 400"/>
+              <path d="M120 -10 L150 470"/><path d="M320 -10 L300 470"/><path d="M500 -10 L520 470"/>
+            </g>
+            <g fill="#171c24" stroke="#232833">
+              <rect x="170" y="140" width="110" height="70" rx="6"/><rect x="340" y="140" width="130" height="60" rx="6"/>
+              <rect x="20" y="270" width="80" height="90" rx="6"/><rect x="170" y="270" width="110" height="90" rx="6"/>
+              <rect x="340" y="260" width="130" height="100" rx="6"/><rect x="530" y="150" width="60" height="200" rx="6"/>
+            </g>
+            <path d="M-10 190 C150 150 250 280 420 230 S600 190 620 200" stroke="rgba(58,167,201,.35)" stroke-width="16" fill="none"/>
+            <g transform="translate(300 215)">
+              <circle r="46" fill="rgba(255,90,31,.15)"/><circle r="28" fill="rgba(255,90,31,.25)"/>
+              <path d="M0 -26c10 0 18 8 18 18 0 14-18 34-18 34s-18-20-18-34c0-10 8-18 18-18Z" fill="#ff5a1f"/>
+              <circle cy="-8" r="7" fill="#0f1115"/>
+            </g>
+          </svg>
+        </div>
+        <div class="map-badge"><strong>Hurikane's</strong> · Placeholder map. Add your Google Maps embed in <code>location.html</code> to show your real location.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GETTING HERE -->
+  <section class="here">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Getting here</span>
+        <h2>However you roll in</h2>
+        <p>Sample directions. Update them to match your real surroundings.</p>
+      </div>
+      <div class="here-grid">
+        <div class="here-card reveal"><div class="icon">🚗</div><h3>By car</h3><p>Free parking is available behind the restaurant, with extra street parking nearby. Valet is offered on Friday and Saturday nights.</p></div>
+        <div class="here-card reveal"><div class="icon">🚌</div><h3>Public transport</h3><p>The nearest bus stop is a two-minute walk away. Check your local routes for the best option from your area.</p></div>
+        <div class="here-card reveal"><div class="icon">🚲</div><h3>Bike &amp; walk</h3><p>Secure bike racks are at the front entrance, and the restaurant is step-free for easy wheelchair and stroller access.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Good to know</span>
+        <h2>Before you visit</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details open><summary>Do I need to book a table?</summary><p>Walk-ins are always welcome, but we recommend reserving for Fridays, Saturdays and groups of six or more.</p></details>
+        <details><summary>Is there parking?</summary><p>Yes. We have free parking behind the restaurant and street parking close by.</p></details>
+        <details><summary>Are you family and kid friendly?</summary><p>Absolutely. We have high chairs, a kids' menu on request and plenty of space for families.</p></details>
+        <details><summary>Do you cater for dietary needs?</summary><p>We have vegan and vegetarian dishes, and our team is happy to help with allergies. Just let us know when ordering.</p></details>
+        <details><summary>Can I host a private event?</summary><p>Yes. Contact us with your date and guest count and we'll put together a custom fire-grilled menu.</p></details>
+      </div>
+      <p class="note reveal">Sample answers. Replace with your actual policies.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap cta-box">
+      <div class="reveal">
+        <span class="eyebrow">See you soon</span>
+        <h2>The fire's already lit</h2>
+        <p>Browse the menu or save your table before you head over.</p>
+      </div>
+      <div class="cta-actions reveal">
+        <a href="menu.html" class="btn btn-ghost">View the menu</a>
+        <a href="hurikanes.html#reserve" class="btn btn-fire">Reserve a table</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Hurikane's. All rights reserved.</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="TikTok">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => {
+    const open = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Opening hours: [open, close] in hours; close past 24 means after midnight. Keep in sync with the list above.
+  const HOURS = { 0:[12,21], 1:[11,22], 2:[11,22], 3:[11,22], 4:[11,22], 5:[11,24], 6:[11,24] };
+  const now = new Date();
+  const day = now.getDay();
+  const hour = now.getHours() + now.getMinutes() / 60;
+
+  // Highlight today's row
+  const todayRow = document.querySelector(`#hours li[data-day="${day}"]`);
+  if (todayRow) todayRow.classList.add('today');
+
+  // Open / closed status (uses the visitor's local time)
+  const [openAt, closeAt] = HOURS[day];
+  const pill = document.getElementById('openPill');
+  const text = document.getElementById('openText');
+  const fmt = h => String(h % 24).padStart(2, '0') + ':00';
+  if (hour >= openAt && hour < closeAt) {
+    pill.classList.add('open');
+    text.textContent = `Open now · until ${fmt(closeAt)}`;
+  } else {
+    pill.classList.add('closed');
+    text.textContent = hour < openAt ? `Closed · opens today at ${fmt(openAt)}` : 'Closed · see hours below';
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

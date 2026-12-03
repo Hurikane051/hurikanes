@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a Table | Hurikane's</title>
+<meta name="description" content="Reserve your table at Hurikane's. Pick a date, time and party size and we'll have the fire ready.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1115;
+    --ink-2:#171a21;
+    --card:#1d212a;
+    --line:#2b303b;
+    --text:#f2ede4;
+    --muted:#a9a396;
+    --fire:#ff5a1f;
+    --ember:#ffb020;
+    --storm:#3aa7c9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .eyebrow{font-family:'Playfair Display',serif;font-style:italic;color:var(--ember);font-size:1.15rem;margin-bottom:10px;display:block}
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.03em;
+    border:2px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;font-size:1rem;font-family:inherit
+  }
+  .btn-fire{background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0d00;box-shadow:0 10px 30px -10px rgba(255,90,31,.7)}
+  .btn-fire:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,90,31,.9)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:none}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,17,21,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06)
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+  .logo span{color:var(--fire)}
+  .logo svg{width:28px;height:28px}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a.link{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav a.link:hover,nav a.link.current{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+  /* HERO */
+  .page-hero{
+    padding:80px 0 50px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(800px 400px at 90% 0%,rgba(58,167,201,.2),transparent 60%),
+      radial-gradient(700px 400px at 0% 100%,rgba(255,90,31,.25),transparent 60%),
+      var(--ink);
+  }
+  .page-hero::before{
+    content:"";position:absolute;right:-200px;top:50%;width:620px;height:620px;transform:translateY(-50%);
+    border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 36px,rgba(255,255,255,.045) 37px 38px);
+    animation:spin 60s linear infinite;
+    mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+    -webkit-mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .page-hero .wrap{position:relative}
+  .page-hero h1{font-size:clamp(3.4rem,10vw,7rem);margin:6px 0 16px}
+  .page-hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--fire),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero p{color:var(--muted);max-width:540px;font-size:1.12rem}
+
+  /* LAYOUT */
+  .booking{padding:40px 0 90px}
+  .booking-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:start}
+
+  /* FORM */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+  .panel h2{font-size:2.2rem;margin-bottom:6px}
+  .panel .sub{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+  fieldset{border:0;margin-bottom:26px}
+  legend{font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:var(--ember);margin-bottom:12px;padding:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:16px}
+  label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+  input,select,textarea{
+    width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--ink);color:var(--text);font:inherit;
+    color-scheme:dark
+  }
+  textarea{resize:vertical;min-height:90px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--fire);outline-offset:1px}
+  input:user-invalid{border-color:var(--fire)}
+
+  /* Guests stepper */
+  .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;background:var(--ink);overflow:hidden;width:fit-content}
+  .stepper button{width:48px;height:48px;background:none;border:0;color:var(--text);font-size:1.4rem;cursor:pointer;transition:background .2s}
+  .stepper button:hover{background:var(--card)}
+  .stepper output{min-width:70px;text-align:center;font-family:'Bebas Neue';font-size:1.8rem;letter-spacing:.05em}
+  .guest-note{color:var(--muted);font-size:.85rem;margin-top:8px}
+
+  /* Time slots */
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+  .slot{
+    padding:11px 0;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--text);
+    font:inherit;font-weight:500;cursor:pointer;transition:.2s;text-align:center
+  }
+  .slot:hover:not(:disabled){border-color:var(--ember);color:var(--ember)}
+  .slot.selected{background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0d00;border-color:transparent;font-weight:700}
+  .slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+  .slots-msg{color:var(--muted);font-size:.92rem;padding:14px 0}
+
+  /* Seating chips */
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{
+    display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);font-weight:500;font-size:.92rem;cursor:pointer;transition:.2s;text-transform:none;letter-spacing:0
+  }
+  .chip input:checked + span{background:var(--text);color:var(--ink);border-color:var(--text)}
+  .chip input:focus-visible + span{outline:2px solid var(--fire);outline-offset:2px}
+  .chip{margin:0;position:relative}
+
+  .check{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem;text-transform:none;letter-spacing:0;margin-bottom:0}
+  .check input{width:auto;margin-top:5px;accent-color:var(--fire)}
+
+  .submit-row{margin-top:10px}
+  .submit-row .btn{width:100%;font-size:1.05rem;padding:16px}
+  .error{color:var(--fire);font-size:.9rem;min-height:1.3em;margin-top:12px;text-align:center}
+
+  /* SIDEBAR */
+  aside{display:grid;gap:20px;position:sticky;top:90px}
+  .side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+  .side-card h3{font-size:1.5rem;color:var(--ember);margin-bottom:10px}
+  .side-card p,.side-card li{color:var(--muted);font-size:.94rem}
+  .side-card ul{list-style:none}
+  .side-card li{padding:7px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:14px}
+  .side-card li:last-child{border-bottom:0}
+  .side-card.special{
+    background:linear-gradient(120deg,rgba(255,90,31,.18),rgba(58,167,201,.14)),var(--card)
+  }
+  .policy li{display:block}
+
+  /* CONFIRMATION */
+  .confirm{display:none;text-align:center}
+  .confirm.show{display:block}
+  .tick{
+    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;color:#1a0d00;
+    background:linear-gradient(135deg,var(--fire),var(--ember));box-shadow:0 14px 40px -12px rgba(255,90,31,.8)
+  }
+  .confirm h2{font-size:3rem}
+  .confirm .ref{display:inline-block;margin:12px 0 22px;padding:6px 16px;border-radius:999px;border:1px dashed var(--ember);color:var(--ember);font-weight:700;letter-spacing:.1em}
+  .summary{text-align:left;max-width:420px;margin:0 auto 26px;border-top:1px solid var(--line)}
+  .summary div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .summary dt{color:var(--muted)}
+  .summary dd{font-weight:700;text-align:right}
+  .confirm .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .confirm .fine{color:var(--muted);font-size:.85rem;margin-top:20px}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .socials{display:flex;gap:20px}
+  .socials a:hover{color:var(--ember)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .page-hero::before{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:900px){
+    .burger{display:block}
+    nav ul{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s
+    }
+    nav ul.open{max-height:420px}
+    nav ul li{width:100%;padding:14px 20px;border-top:1px solid var(--line)}
+    .booking-grid{grid-template-columns:1fr}
+    aside{position:static}
+    .panel{padding:26px 22px}
+    .row{grid-template-columns:1fr}
+    .page-hero{padding:56px 0 36px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="hurikanes.html" class="logo" aria-label="Hurikane's home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .3 2 1.500 3 2.500 3C14 10 14 6 16 3Z" fill="#ff5a1f"/>
+        <path d="M16 15c.6 2.500 3 3.500 3 6.500a3 3 0 0 1-6 0c0-1.500.8-2.500 1.500-3.500.3 1 1 1.500 1.500 1.500-.3-1.500-.3-3 0-4.500Z" fill="#ffb020"/>
+      </svg>
+      <span>HURI</span>KANE'S
+    </a>
+    <nav aria-label="Main">
+      <ul id="navList">
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link" href="menu.html">Menu</a></li>
+        <li><a class="link current" href="news.html">News</a></li>
+        <li><a class="link" href="location.html">Location</a></li>
+        <li><a class="link current" href="contact.html">Contact</a></li>
+        <li><a class="btn btn-fire current" style="padding:9px 20px" href="reservation.html">Reserve</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Reservations</span>
+      <h1>Save your <em>seat</em><br>by the fire</h1>
+      <p>Pick a date, choose your time and tell us who's coming. We'll have the grill hot and the table ready.</p>
+    </div>
+  </section>
+
+  <section class="booking">
+    <div class="wrap booking-grid">
+
+      <div class="panel reveal" id="panel">
+        <!-- BOOKING FORM -->
+        <form id="form" novalidate>
+          <h2>Book a table</h2>
+          <p class="sub">Takes less than a minute. Fields marked * are required.</p>
+
+          <fieldset>
+            <legend>1 · When &amp; how many</legend>
+            <div class="row">
+              <div class="field">
+                <label for="date">Date *</label>
+                <input id="date" name="date" type="date" required>
+              </div>
+              <div class="field">
+                <label id="guestsLabel">Guests *</label>
+                <div class="stepper" role="group" aria-labelledby="guestsLabel">
+                  <button type="button" id="minus" aria-label="Fewer guests">−</button>
+                  <output id="guests" aria-live="polite">2</output>
+                  <button type="button" id="plus" aria-label="More guests">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="guest-note" id="guestNote">For parties larger than 10, please contact us directly.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>2 · Pick a time *</legend>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Available times"></div>
+            <p class="slots-msg" id="slotsMsg">Choose a date to see available times.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>3 · Preferences</legend>
+            <label style="margin-bottom:10px">Seating</label>
+            <div class="chips" style="margin-bottom:18px">
+              <label class="chip"><input type="radio" name="seating" value="No preference" checked><span>No preference</span></label>
+              <label class="chip"><input type="radio" name="seating" value="Indoor"><span>Indoor</span></label>
+              <label class="chip"><input type="radio" name="seating" value="Outdoor"><span>Outdoor</span></label>
+              <label class="chip"><input type="radio" name="seating" value="Bar"><span>Bar</span></label>
+            </div>
+            <div class="field">
+              <label for="occasion">Occasion</label>
+              <select id="occasion" name="occasion">
+                <option value="">Just dinner</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Date night</option>
+                <option>Business meal</option>
+                <option>Celebration</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="notes">Allergies or special requests</label>
+              <textarea id="notes" name="notes" placeholder="High chair, wheelchair access, dietary needs…"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>4 · Your details</legend>
+            <div class="field">
+              <label for="name">Full name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="phone">Phone *</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+00 000 0000 0000">
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="updates"> Send me news about specials and Storm Night Fridays.</label>
+          </fieldset>
+
+          <div class="submit-row">
+            <button class="btn btn-fire" type="submit">Request reservation</button>
+            <p class="error" id="error" role="alert"></p>
+          </div>
+        </form>
+
+        <!-- CONFIRMATION -->
+        <div class="confirm" id="confirm" aria-live="polite">
+          <div class="tick">✓</div>
+          <h2>You're on the list</h2>
+          <div class="ref" id="ref">HK-0000</div>
+          <dl class="summary" id="summary"></dl>
+          <div class="actions">
+            <button class="btn btn-fire" type="button" id="ics">Add to calendar</button>
+            <button class="btn btn-ghost" type="button" id="again">Make another booking</button>
+          </div>
+          <p class="fine">We'll confirm your booking by email or phone shortly.</p>
+        </div>
+      </div>
+
+      <aside class="reveal">
+        <div class="side-card special">
+          <h3>Storm Night Fridays</h3>
+          <p>Two cocktails for the price of one from 5 to 7 PM, with a live DJ. Book early, Fridays fill fast.</p>
+        </div>
+        <div class="side-card">
+          <h3>Opening hours</h3>
+          <ul>
+            <li><span>Mon – Thu</span><span>11:00 – 22:00</span></li>
+            <li><span>Fri – Sat</span><span>11:00 – 00:00</span></li>
+            <li><span>Sunday</span><span>12:00 – 21:00</span></li>
+          </ul>
+        </div>
+        <div class="side-card policy">
+          <h3>Good to know</h3>
+          <ul>
+            <li>Tables are held for 15 minutes after your booking time.</li>
+            <li>Parties of 11 or more: please call us.</li>
+            <li>Need to change or cancel? Let us know at least 2 hours ahead.</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>Prefer to call?</h3>
+          <p>+00 000 0000 0000<br>hello@hurikanes.example</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Hurikane's. All rights reserved.</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="TikTok">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Config: keep in sync with your real opening hours ----------
+  // day index (0 = Sunday): [first seating, last seating] in 24h hours
+  const SEATINGS = { 0:[12,20], 1:[11,21], 2:[11,21], 3:[11,21], 4:[11,21], 5:[11,23], 6:[11,23] };
+  const MAX_GUESTS = 10;
+  const LEAD_MINUTES = 60; // minimum notice for same-day bookings
+
+  // ---------- Helpers ----------
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const toISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const parseISO = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+
+  const state = { guests: 2, time: '' };
+
+  // ---------- Nav / reveal ----------
+  $('burger').addEventListener('click', () => {
+    const open = $('navList').classList.toggle('open');
+    $('burger').setAttribute('aria-expanded', open);
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  $('year').textContent = new Date().getFullYear();
+
+  // ---------- Date ----------
+  const dateInput = $('date');
+  const today = new Date();
+  dateInput.min = toISO(today);
+  const max = new Date(); max.setDate(max.getDate() + 90);
+  dateInput.max = toISO(max);
+
+  // ---------- Guests ----------
+  function renderGuests() {
+    $('guests').textContent = state.guests;
+    $('minus').disabled = state.guests <= 1;
+    $('plus').disabled = state.guests >= MAX_GUESTS;
+  }
+  $('minus').addEventListener('click', () => { state.guests = Math.max(1, state.guests - 1); renderGuests(); });
+  $('plus').addEventListener('click', () => { state.guests = Math.min(MAX_GUESTS, state.guests + 1); renderGuests(); });
+  renderGuests();
+
+  // ---------- Time slots ----------
+  function buildSlots() {
+    const box = $('slots');
+    box.innerHTML = '';
+    state.time = '';
+    if (!dateInput.value) { $('slotsMsg').textContent = 'Choose a date to see available times.'; $('slotsMsg').hidden = false; return; }
+
+    const date = parseISO(dateInput.value);
+    const [first, last] = SEATINGS[date.getDay()];
+    const isToday = toISO(date) === toISO(new Date());
+    const nowMin = new Date().getHours() * 60 + new Date().getMinutes() + LEAD_MINUTES;
+    let count = 0;
+
+    for (let m = first * 60; m <= last * 60; m += 30) {
+      const label = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot';
+      btn.textContent = label;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+      const past = isToday && m < nowMin;
+      btn.disabled = past;
+      if (!past) count++;
+      btn.addEventListener('click', () => {
+        box.querySelectorAll('.slot').forEach(s => { s.classList.remove('selected'); s.setAttribute('aria-checked', 'false'); });
+        btn.classList.add('selected');
+        btn.setAttribute('aria-checked', 'true');
+        state.time = label;
+        $('error').textContent = '';
+      });
+      box.appendChild(btn);
+    }
+    $('slotsMsg').hidden = count > 0;
+    if (!count) { $('slotsMsg').textContent = 'No more times today. Please choose another date.'; }
+  }
+  dateInput.addEventListener('change', buildSlots);
+
+  // ---------- Submit ----------
+  const form = $('form');
+  const err = $('error');
+  let lastBooking = null;
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    err.textContent = '';
+
+    if (!dateInput.value) { err.textContent = 'Please choose a date.'; dateInput.focus(); return; }
+    if (!state.time) { err.textContent = 'Please pick a time.'; return; }
+    if (!form.name.value.trim()) { err.textContent = 'Please enter your name.'; form.name.focus(); return; }
+    if (!form.email.validity.valid || !form.email.value) { err.textContent = 'Please enter a valid email address.'; form.email.focus(); return; }
+    if (form.phone.value.replace(/\D/g, '').length < 7) { err.textContent = 'Please enter a valid phone number.'; form.phone.focus(); return; }
+
+    const date = parseISO(dateInput.value);
+    lastBooking = {
+      ref: 'HK-' + Math.random().toString(36).slice(2, 6).toUpperCase() + Math.floor(Math.random() * 90 + 10),
+      name: form.name.value.trim(),
+      date, time: state.time, guests: state.guests,
+      seating: form.seating.value,
+      occasion: form.occasion.value
+    };
+
+    const rows = [
+      ['Name', lastBooking.name],
+      ['Date', date.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })],
+      ['Time', lastBooking.time],
+      ['Guests', lastBooking.guests],
+      ['Seating', lastBooking.seating]
+    ];
+    if (lastBooking.occasion) rows.push(['Occasion', lastBooking.occasion]);
+
+    const dl = $('summary');
+    dl.innerHTML = '';
+    rows.forEach(([k, v]) => {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      row.append(dt, dd);
+      dl.appendChild(row);
+    });
+    $('ref').textContent = lastBooking.ref;
+
+    // NOTE: front-end demo only. Send the booking to your backend or booking system here, e.g.:
+    // fetch('/api/reservations', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({...}) })
+
+    form.style.display = 'none';
+    $('confirm').classList.add('show');
+    $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ---------- Add to calendar (.ics) ----------
+  $('ics').addEventListener('click', () => {
+    if (!lastBooking) return;
+    const [h, m] = lastBooking.time.split(':').map(Number);
+    const start = new Date(lastBooking.date); start.setHours(h, m, 0, 0);
+    const end = new Date(start.getTime() + 90 * 60000);
+    const f = d => `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hurikane\'s//Reservation//EN', 'BEGIN:VEVENT',
+      `UID:${lastBooking.ref}@hurikanes.example`,
+      `DTSTAMP:${f(new Date())}`,
+      `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
+      `SUMMARY:Dinner at Hurikane's (${lastBooking.guests} guests)`,
+      `DESCRIPTION:Reference ${lastBooking.ref}`,
+      'LOCATION:123 Your Street Name\\, Your City',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'hurikanes-reservation.ics';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // ---------- Reset ----------
+  $('again').addEventListener('click', () => {
+    form.reset();
+    state.guests = 2; state.time = '';
+    renderGuests(); buildSlots();
+    $('confirm').classList.remove('show');
+    form.style.display = '';
+    $('panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>

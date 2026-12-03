@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | Hurikane's</title>
+<meta name="description" content="The latest from Hurikane's: new dishes, events, announcements and stories from the kitchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1115;
+    --ink-2:#171a21;
+    --card:#1d212a;
+    --line:#2b303b;
+    --text:#f2ede4;
+    --muted:#a9a396;
+    --fire:#ff5a1f;
+    --ember:#ffb020;
+    --storm:#3aa7c9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .eyebrow{font-family:'Playfair Display',serif;font-style:italic;color:var(--ember);font-size:1.15rem;margin-bottom:10px;display:block}
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.03em;
+    border:2px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;font-size:1rem;font-family:inherit
+  }
+  .btn-fire{background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0d00;box-shadow:0 10px 30px -10px rgba(255,90,31,.7)}
+  .btn-fire:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,90,31,.9)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:none}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,17,21,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06)
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+  .logo span{color:var(--fire)}
+  .logo svg{width:28px;height:28px}
+  nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  nav a.link{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav a.link:hover,nav a.link.current{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+  /* HERO */
+  .page-hero{
+    padding:80px 0 50px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(800px 400px at 90% 0%,rgba(58,167,201,.2),transparent 60%),
+      radial-gradient(700px 400px at 0% 100%,rgba(255,90,31,.25),transparent 60%),
+      var(--ink);
+  }
+  .page-hero::before{
+    content:"";position:absolute;right:-200px;top:50%;width:620px;height:620px;transform:translateY(-50%);
+    border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 36px,rgba(255,255,255,.045) 37px 38px);
+    animation:spin 60s linear infinite;
+    mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+    -webkit-mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .page-hero .wrap{position:relative}
+  .page-hero h1{font-size:clamp(3.4rem,10vw,7rem);margin:6px 0 16px}
+  .page-hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--fire),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero p{color:var(--muted);max-width:540px;font-size:1.12rem}
+
+  section{padding:70px 0}
+  .sec-head{margin-bottom:36px;max-width:620px}
+  .sec-head h2{font-size:clamp(2.4rem,6vw,4rem)}
+  .sec-head p{color:var(--muted);margin-top:14px}
+
+  /* VISUAL PLACEHOLDERS (swap for real photos) */
+  .thumb{
+    position:relative;overflow:hidden;display:grid;place-items:center;
+    background:
+      radial-gradient(circle at 25% 85%,var(--c1,var(--fire)),transparent 60%),
+      radial-gradient(circle at 80% 15%,var(--c2,var(--storm)),transparent 60%),
+      #14171d;
+  }
+  .thumb .emoji{font-size:3.4rem;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+  .thumb.t-menu{--c1:#ff5a1f;--c2:#ffb020}
+  .thumb.t-events{--c1:#3aa7c9;--c2:#7a5cff}
+  .thumb.t-news{--c1:#ffb020;--c2:#3aa7c9}
+  .thumb.t-kitchen{--c1:#ff5a1f;--c2:#3a4252}
+
+  .cat-tag{
+    display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+    color:var(--ember);border:1px solid rgba(255,176,32,.45);border-radius:999px;padding:2px 12px
+  }
+  .meta{color:var(--muted);font-size:.85rem}
+
+  /* FEATURED */
+  .featured{padding-top:20px}
+  .feature{
+    display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;background:var(--card);transition:border-color .2s
+  }
+  .feature:hover{border-color:var(--fire)}
+  .feature .thumb{min-height:340px}
+  .feature .thumb .emoji{font-size:6rem}
+  .feature-body{padding:40px 38px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+  .feature-body h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+  .feature-body p{color:var(--muted)}
+
+  /* FILTERS */
+  .toolbar{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+  .chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{
+    padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);
+    font:inherit;font-weight:500;font-size:.92rem;cursor:pointer;transition:.2s
+  }
+  .chip:hover{color:var(--text)}
+  .chip.active{background:var(--text);color:var(--ink);border-color:var(--text)}
+  .search{
+    padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);
+    font:inherit;min-width:240px;color-scheme:dark
+  }
+  .search:focus,.chip:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+
+  /* ARTICLE GRID */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .post{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,border-color .2s;text-align:left;
+    font:inherit;color:inherit;padding:0
+  }
+  .post:hover{transform:translateY(-4px);border-color:var(--fire)}
+  .post:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+  .post .thumb{height:170px}
+  .post-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .post h3{font-size:1.65rem}
+  .post p{color:var(--muted);font-size:.94rem}
+  .post .meta{margin-top:auto;padding-top:6px}
+  .empty{display:none;text-align:center;color:var(--muted);padding:50px 0}
+  .empty.show{display:block}
+
+  /* EVENTS */
+  .upcoming{background:var(--ink-2);border-block:1px solid var(--line)}
+  .event-list{display:grid;gap:14px;max-width:820px}
+  .event{
+    display:grid;grid-template-columns:90px 1fr auto;gap:22px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;
+    transition:border-color .2s
+  }
+  .event:hover{border-color:var(--fire)}
+  .date-box{text-align:center;border-right:1px solid var(--line);padding-right:22px}
+  .date-box strong{display:block;font-family:'Bebas Neue';font-size:2.6rem;color:var(--ember);line-height:1;letter-spacing:.04em}
+  .date-box span{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .event h3{font-size:1.6rem;margin-bottom:4px}
+  .event p{color:var(--muted);font-size:.92rem}
+  .event .btn{padding:10px 22px;font-size:.9rem}
+
+  /* NEWSLETTER */
+  .newsletter{
+    background:linear-gradient(120deg,rgba(255,90,31,.18),rgba(58,167,201,.14)),var(--ink-2);
+    border-bottom:1px solid var(--line);padding:80px 0
+  }
+  .nl-box{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+  .nl-box h2{font-size:clamp(2.4rem,6vw,4rem)}
+  .nl-box p{color:var(--muted);margin-top:10px;max-width:440px}
+  .nl-form{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:280px;max-width:480px}
+  .nl-form input{
+    flex:1;min-width:200px;padding:15px 18px;border-radius:999px;border:1px solid var(--line);
+    background:var(--ink);color:var(--text);font:inherit;color-scheme:dark
+  }
+  .nl-form input:focus{outline:2px solid var(--fire);outline-offset:1px}
+  .nl-msg{width:100%;min-height:1.3em;font-size:.92rem;color:var(--ember)}
+  .nl-msg.err{color:var(--fire)}
+  .note{margin-top:24px;color:var(--muted);font-size:.85rem}
+
+  /* READER DIALOG */
+  dialog{
+    margin:auto;width:min(720px,100% - 32px);max-height:90vh;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);color:var(--text);padding:0;overflow:auto
+  }
+  dialog::backdrop{background:rgba(5,6,8,.75);backdrop-filter:blur(4px)}
+  .dlg-thumb{height:200px}
+  .dlg-thumb .emoji{font-size:5rem}
+  .dlg-body{padding:32px 36px 36px}
+  .dlg-body h2{font-size:clamp(2.2rem,6vw,3.2rem);margin:12px 0 8px}
+  .dlg-body p{color:var(--muted);margin-top:14px}
+  .dlg-close{
+    position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(15,17,21,.8);color:var(--text);font-size:1.3rem;cursor:pointer
+  }
+  .dlg-close:hover{border-color:var(--ember);color:var(--ember)}
+  .dlg-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .socials{display:flex;gap:20px}
+  .socials a:hover{color:var(--ember)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .page-hero::before{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:900px){
+    .burger{display:block}
+    nav ul{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s
+    }
+    nav ul.open{max-height:500px}
+    nav ul li{width:100%;padding:14px 20px;border-top:1px solid var(--line)}
+    .feature{grid-template-columns:1fr}
+    .feature .thumb{min-height:220px}
+    .feature-body{padding:28px 24px}
+    .grid{grid-template-columns:1fr}
+    .search{width:100%}
+    .event{grid-template-columns:70px 1fr;gap:16px}
+    .event .btn{grid-column:1 / -1;text-align:center}
+    .date-box{padding-right:16px}
+    section{padding:56px 0}
+    .page-hero{padding:56px 0 36px}
+    .dlg-body{padding:26px 22px 30px}
+  }
+  @media (min-width:901px) and (max-width:1060px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="hurikanes.html" class="logo" aria-label="Hurikane's home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .3 2 1.500 3 2.500 3C14 10 14 6 16 3Z" fill="#ff5a1f"/>
+        <path d="M16 15c.6 2.500 3 3.500 3 6.500a3 3 0 0 1-6 0c0-1.500.8-2.500 1.500-3.500.3 1 1 1.500 1.500 1.500-.3-1.500-.3-3 0-4.500Z" fill="#ffb020"/>
+      </svg>
+      <span>HURI</span>KANE'S
+    </a>
+    <nav aria-label="Main">
+      <ul id="navList">
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link" href="menu.html">Menu</a></li>
+        <li><a class="link current" href="news.html">News</a></li>
+        <li><a class="link" href="location.html">Location</a></li>
+        <li><a class="link" href="contact.html">Contact</a></li>
+        <li><a class="btn btn-fire" style="padding:9px 20px" href="reservation.html">Reserve</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">News &amp; stories</span>
+      <h1>Fresh from the <em>fire</em></h1>
+      <p>New dishes, events, announcements and stories from behind the grill. Sample articles, replace with your own.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="featured">
+    <div class="wrap">
+      <article class="feature reveal" id="feature" tabindex="0" role="button" aria-label="Read featured article" style="cursor:pointer">
+        <div class="thumb t-menu"><span class="emoji" aria-hidden="true">🔥</span></div>
+        <div class="feature-body">
+          <span class="cat-tag">Featured · New menu</span>
+          <h2>The winter fire menu has landed</h2>
+          <p>Smoked short rib, tamarind glazes and a new storm cocktail to warm the coldest night. Our seasonal menu is here for a limited time.</p>
+          <span class="meta">Nov 20, 2026 · 3 min read</span>
+          <span class="btn btn-fire" style="margin-top:6px">Read the story</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <div class="toolbar reveal">
+        <div class="chips" id="chips" role="group" aria-label="Filter by category">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="Menu">Menu</button>
+          <button class="chip" data-cat="Events">Events</button>
+          <button class="chip" data-cat="Kitchen">Kitchen</button>
+          <button class="chip" data-cat="Announcements">Announcements</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="Search articles…" aria-label="Search articles">
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">No articles match your search. Try a different word or category.</p>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="upcoming">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Mark your calendar</span>
+        <h2>Upcoming events</h2>
+        <p>Sample dates. Update to match your real calendar.</p>
+      </div>
+      <div class="event-list">
+        <div class="event reveal"><div class="date-box"><strong>04</strong><span>Dec</span></div><div><h3>Storm Night Friday</h3><p>Two-for-one cocktails 5 to 7 PM with a live DJ.</p></div><a class="btn btn-ghost" href="reservation.html">Book</a></div>
+        <div class="event reveal"><div class="date-box"><strong>12</strong><span>Dec</span></div><div><h3>Chef's Table: Fire &amp; Smoke</h3><p>A six-course tasting menu cooked live at the grill.</p></div><a class="btn btn-ghost" href="reservation.html">Book</a></div>
+        <div class="event reveal"><div class="date-box"><strong>31</strong><span>Dec</span></div><div><h3>New Year's Eve Feast</h3><p>Sharing platters, a midnight toast and live music.</p></div><a class="btn btn-ghost" href="reservation.html">Book</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="wrap nl-box">
+      <div class="reveal">
+        <span class="eyebrow">Stay in the loop</span>
+        <h2>Get news from the fire</h2>
+        <p>New menus, events and the occasional secret special, straight to your inbox. No spam.</p>
+      </div>
+      <form class="nl-form reveal" id="nlForm" novalidate>
+        <input id="nlEmail" type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
+        <button class="btn btn-fire" type="submit">Subscribe</button>
+        <p class="nl-msg" id="nlMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Hurikane's. All rights reserved.</div>
+    <div class="socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<!-- READER -->
+<dialog id="reader" aria-labelledby="dlgTitle">
+  <button class="dlg-close" id="dlgClose" aria-label="Close article">×</button>
+  <div class="thumb dlg-thumb" id="dlgThumb"><span class="emoji" id="dlgEmoji" aria-hidden="true"></span></div>
+  <div class="dlg-body">
+    <span class="cat-tag" id="dlgCat"></span>
+    <h2 id="dlgTitle"></h2>
+    <span class="meta" id="dlgMeta"></span>
+    <div id="dlgText"></div>
+    <div class="dlg-actions">
+      <a class="btn btn-fire" href="reservation.html">Reserve a table</a>
+      <a class="btn btn-ghost" href="menu.html">See the menu</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  // ---------- Sample articles (replace with your own) ----------
+  const ARTICLES = [
+    { id:'winter-menu', cat:'Events', date:'Nov 20, 2026', read:'3 min', emoji:'🔥', thumb:'t-menu',
+      title:'French restaurant threatened for selling fries, cheese and gravy snack that sounds like the Russian leader: classic Quebec dish off the menu in France and Canada',
+      excerpt:'French restaurant threatened for selling fries, cheese and gravy snack that sounds like the Russian leader',
+      body:['Poutine, the famous dish, shares its name in French with the maligned Russian president. And as Putin becomes the target of protest, so too has one restaurant that sells the dish. Maison de la Poutine, with restaurants in both Paris and Toulouse, said it has received insults and threats following Russia’s invasion of Ukraine.',
+            'Sources : https://www.theguardian.com/world/2022/mar/06/poutine-not-putin-classic-quebec-dish-under-fire-in-france',
+            'written by Leyland Cecco (www.theguardian.com)'] },
+    { id:'storm-friday', cat:'Kitchen', date:'Nov 14, 2026', read:'2 min', emoji:'🌩️', thumb:'t-events',
+      title:'What Is a Ghost Kitchen? The 2026 Guide for Food Businesses',
+      excerpt:'A ghost kitchen is a commercial kitchen that prepares food exclusively for delivery and pickup. It has no dining room, no storefront, and no walk-in customers. Orders arrive through third-party delivery apps like DoorDash, Uber Eats, and Grubhub, or through the brands own online ordering site. The kitchen is the entire business.',
+      body:['A ghost kitchen is a foodservice business that exists only as a kitchen. Theres no sign on the street, no host stand, no window to look through. Food gets cooked, handed to a courier, and driven away. The customer never sees the place their dinner came from. Merriam-Webster defines it as "a commercial cooking facility used for the preparation of food consumed off the premises," and lists cloud kitchen and dark kitchen as direct synonyms. Wikipedias entry frames it the same way: a business serving customers "exclusively by delivery and pick-up based on phone and online ordering."',
+            'Sources : https://foodshot.ai/blog/what-is-a-ghost-kitchen',
+            'written by Ali Tanis (foodshot.ai)'] },
+    { id:'meet-the-fire', cat:'Kitchen', date:'Nov 8, 2026', read:'4 min', emoji:'🪵', thumb:'t-kitchen',
+      title:'Indian Cafe Racer, Birmingham B5: A good news tale for the local food scene  restaurant review',
+      excerpt:'The cooking is sometimes bang on, sometimes a little slapdash, but then piques your interest all over again',
+      body:['Indian Cafe Racer on Bristol Street, Birmingham, spent its fledgling years tucked behind a curtain at the back of the Wellington pub just a few doors up from its fancy new home. There was a Royal Enfield motorcycle, chequerboard floors and a psychedelic Indian soundtrack, but this small, homespun spot from Azad Kayes quickly became culty, then oversubscribed, then in need of a bigger home. Its a good news tale for the Brum food scene',
+            'Sources : https://www.theguardian.com/food/2026/oct/11/indian-cafe-racer-birmingham-grace-dent-restaurant-review',
+            'written by Grace Dent (www.theguardian.com)'] },
+    { id:'extended-hours', cat:'Story Time', date:'Nov 3, 2026', read:'1 min', emoji:'🕙', thumb:'t-news',
+      title:'The high drama of volcanic wines',
+      excerpt:'Vines on volcanic soil are hard to grow and their grapes are hard-won, but it all combines to produce wines with a very particular sense of place.',
+      body:['the term “volcanic wine”, despite being less a style than a geological category. Volcanic soils take many forms ash, basalt, obsidian, pumice, tuff and interact with climate, altitude, water availability, grape variety and farming to produce wines with a very particular sense of place. Often, they have little in common with each other; a deep, rich nerello mascalese from Mount Etna\’s north side bears little comparison to a light, leathery listán negro from Tenerife, say. And yet I\’m sure there is something perhaps it\’s more a feeling than a taste that I get from wines from volcanic terroirs. “It\’s a hard thing to get across,” agrees importer Nic Rizzi of Modal Wines, “but they do have an extra tension.”',
+            'Tension is the word. Volcanic landscapes impose particular demands: on Etna, for instance, the vines roots have to negotiate thin, stony soil formed from lava flows and ashfall; on Santorini, vines grow in loose pumice, ash and volcanic sand, with little rainfall and fierce winds; while in the Canary Islands, the vines can grow in deep layers of black ash. These are difficult landscapes to farm, but, as we know, a rocky journey does make for a good story.',
+            'Sources : https://www.theguardian.com/food/2026/oct/29/volcanic-wines-review-mina-holland',
+            'written by Mina Holland (www.theguardian.com)'] },
+    { id:'cocktail-class', cat:'Story Time', date:'Oct 27, 2026', read:'2 min', emoji:'🍹', thumb:'t-events',
+      title:'The Story Behind Halloween',
+      excerpt:'Halloween began as an ancient harvest festival and grew into one of the most playful nights of the year, celebrated on October 31 in many countries.',
+      body:['The holiday traces back more than 2,000 years to the Celtic festival of Samhain, held in what is now Ireland, the United Kingdom and northern France. Samhain marked the end of summer and the start of the dark winter. People believed the boundary between the living and the dead grew thin that night, so they lit bonfires and wore disguises to avoid wandering spirits.',
+            'Later, the Christian church placed All Saints\' Day on November 1. The evening before became known as All Hallows\' Eve, which over time shortened to Halloween.',
+            'Many familiar customs come from those older traditions. Carved lanterns began in Ireland and Scotland with turnips and beets. Immigrants brought the custom to North America, where pumpkins were larger, easier to carve and quickly took over. Trick-or-treating grew from medieval practices such as "souling", where the poor sang or prayed for the dead in return for food, and "guising", where children dressed up and performed for treats.',
+            'Today, Halloween is a mix of costumes, candy, scary stories and parties. Families carve pumpkins, friends host themed dinners, and restaurants and cafes serve seasonal menus and spooky-themed treats. Even where the holiday has no historical roots, its playful spirit has traveled far.',
+            'Whatever the traditions behind it, Halloween\'s appeal is simple: a night to dress up, share a good scare and enjoy food with the people around you.',
+            'Sources : https://www.history.com/articles/history-of-halloween',
+            'written by : Hurikane Chungus (Claude.ai)'] },
+  ];
+
+  // ---------- Nav / reveal / year ----------
+  $('burger').addEventListener('click', () => {
+    const open = $('navList').classList.toggle('open');
+    $('burger').setAttribute('aria-expanded', open);
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .1 });
+  const observe = el => io.observe(el);
+  document.querySelectorAll('.reveal').forEach(observe);
+  $('year').textContent = new Date().getFullYear();
+
+  // ---------- Render grid (built with DOM methods, no innerHTML) ----------
+  const grid = $('grid');
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function renderGrid(list) {
+    grid.replaceChildren();
+    list.forEach(a => {
+      const card = el('button', 'post reveal in');
+      card.type = 'button';
+      card.dataset.id = a.id;
+      const th = el('div', 'thumb ' + a.thumb);
+      th.appendChild(el('span', 'emoji', a.emoji));
+      th.firstChild.setAttribute('aria-hidden', 'true');
+      const body = el('div', 'post-body');
+      body.append(el('span', 'cat-tag', a.cat), el('h3', null, a.title), el('p', null, a.excerpt), el('span', 'meta', `${a.date} · ${a.read} read`));
+      card.append(th, body);
+      card.addEventListener('click', () => openArticle(a));
+      grid.appendChild(card);
+    });
+    $('empty').classList.toggle('show', list.length === 0);
+  }
+
+  // ---------- Filter + search ----------
+  let activeCat = 'all';
+  function applyFilters() {
+    const q = $('search').value.trim().toLowerCase();
+    const list = ARTICLES.filter(a =>
+      (activeCat === 'all' || a.cat === activeCat) &&
+      (!q || (a.title + ' ' + a.excerpt + ' ' + a.cat).toLowerCase().includes(q))
+    );
+    renderGrid(list);
+  }
+  $('chips').addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeCat = chip.dataset.cat;
+    applyFilters();
+  });
+  $('search').addEventListener('input', applyFilters);
+  applyFilters();
+
+  // ---------- Reader dialog ----------
+  const dlg = $('reader');
+  function openArticle(a) {
+    $('dlgThumb').className = 'thumb dlg-thumb ' + a.thumb;
+    $('dlgEmoji').textContent = a.emoji;
+    $('dlgCat').textContent = a.cat;
+    $('dlgTitle').textContent = a.title;
+    $('dlgMeta').textContent = `${a.date} · ${a.read} read`;
+    const text = $('dlgText');
+    text.replaceChildren(...a.body.map(p => el('p', null, p)));
+    dlg.showModal();
+    dlg.scrollTop = 0;
+  }
+  $('dlgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // click backdrop to close
+
+  // Featured card opens the first article
+  const feature = $('feature');
+  const openFeature = () => openArticle(ARTICLES[0]);
+  feature.addEventListener('click', openFeature);
+  feature.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFeature(); } });
+
+  // ---------- Newsletter (front-end demo) ----------
+  $('nlForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = $('nlEmail'), msg = $('nlMsg');
+    msg.className = 'nl-msg';
+    if (!input.value || !input.validity.valid) {
+      msg.classList.add('err');
+      msg.textContent = 'Please enter a valid email address.';
+      input.focus();
+      return;
+    }
+    // NOTE: front-end demo only. Send the email to your newsletter service here.
+    msg.textContent = `Thanks! ${input.value} is on the list.`;
+    input.value = '';
+  });
+</script>
+</body>
+</html>

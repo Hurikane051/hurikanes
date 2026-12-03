@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu | Hurikane's</title>
+<meta name="description" content="The full Hurikane's menu: fire-grilled mains, starters, storm cocktails and desserts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1115;
+    --ink-2:#171a21;
+    --card:#1d212a;
+    --line:#2b303b;
+    --text:#f2ede4;
+    --muted:#a9a396;
+    --fire:#ff5a1f;
+    --ember:#ffb020;
+    --storm:#3aa7c9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:140px}
+  body{
+    font-family:'DM Sans',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400;line-height:1}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .eyebrow{font-family:'Playfair Display',serif;font-style:italic;color:var(--ember);font-size:1.15rem;margin-bottom:10px;display:block}
+  .btn{
+    display:inline-block;padding:14px 28px;border-radius:999px;font-weight:700;letter-spacing:.03em;
+    border:2px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;font-size:1rem;font-family:inherit
+  }
+  .btn-fire{background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0d00;box-shadow:0 10px 30px -10px rgba(255,90,31,.7)}
+  .btn-fire:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,90,31,.9)}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(15,17,21,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06)
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Bebas Neue';font-size:1.9rem;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+  .logo span{color:var(--fire)}
+  .logo svg{width:28px;height:28px}
+  nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  nav a.link{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav a.link:hover,nav a.link.current{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.7rem;cursor:pointer}
+
+  /* CATEGORY BAR */
+  .catbar{
+    position:sticky;top:68px;z-index:40;
+    background:rgba(23,26,33,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)
+  }
+  .cats{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:12px 0;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{
+    flex:none;padding:8px 20px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);font-weight:500;font-size:.92rem;transition:.2s;white-space:nowrap
+  }
+  .cat:hover{color:var(--text)}
+  .cat.active{background:var(--text);color:var(--ink);border-color:var(--text)}
+
+  /* HERO */
+  .page-hero{
+    padding:80px 0 56px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(800px 400px at 90% 0%,rgba(58,167,201,.2),transparent 60%),
+      radial-gradient(700px 400px at 0% 100%,rgba(255,90,31,.25),transparent 60%),
+      var(--ink);
+  }
+  .page-hero::before{
+    content:"";position:absolute;right:-200px;top:50%;width:620px;height:620px;transform:translateY(-50%);
+    border-radius:50%;
+    background:repeating-radial-gradient(circle,transparent 0 36px,rgba(255,255,255,.045) 37px 38px);
+    animation:spin 60s linear infinite;
+    mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+    -webkit-mask-image:radial-gradient(circle,#000 40%,transparent 70%);
+  }
+  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .page-hero .wrap{position:relative}
+  .page-hero h1{font-size:clamp(3.4rem,10vw,7rem);margin:6px 0 16px}
+  .page-hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--fire),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-hero p{color:var(--muted);max-width:540px;font-size:1.1rem}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-size:.85rem;color:var(--muted)}
+  .legend .tag{margin:0 8px 0 0}
+
+  /* MENU SECTIONS */
+  section.menu-sec{padding:70px 0 20px}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .sec-head h2{font-size:clamp(2.4rem,6vw,3.8rem)}
+  .sec-head p{color:var(--muted);max-width:420px;font-size:.95rem}
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .dish{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+    transition:transform .2s,border-color .2s
+  }
+  .dish:hover{transform:translateY(-3px);border-color:var(--fire)}
+  .dish-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+  .dish h3{font-size:1.6rem}
+  .price{font-family:'Bebas Neue';font-size:1.5rem;color:var(--ember);letter-spacing:.05em;white-space:nowrap}
+  .dish p{color:var(--muted);font-size:.95rem;margin-top:8px}
+  .tag{display:inline-block;margin-top:10px;margin-right:6px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--storm);border:1px solid rgba(58,167,201,.4);border-radius:999px;padding:2px 10px}
+  .tag.hot{color:var(--fire);border-color:rgba(255,90,31,.5)}
+  .tag.star{color:var(--ember);border-color:rgba(255,176,32,.5)}
+
+  /* NOTE + CTA */
+  .note{margin-top:60px;padding:22px 26px;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-size:.9rem}
+  .cta-band{
+    margin-top:80px;padding:70px 0;
+    background:linear-gradient(120deg,rgba(255,90,31,.18),rgba(58,167,201,.14)),var(--ink-2);
+    border-block:1px solid var(--line)
+  }
+  .cta-box{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+  .cta-box h2{font-size:clamp(2.4rem,6vw,4rem)}
+  .cta-box p{color:var(--muted);margin-top:10px;max-width:480px}
+
+  footer{padding:40px 0;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .socials{display:flex;gap:20px}
+  .socials a:hover{color:var(--ember)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .page-hero::before{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:860px){
+    html{scroll-padding-top:130px}
+    .burger{display:block}
+    nav ul{
+      position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink-2);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s
+    }
+    nav ul.open{max-height:380px}
+    nav ul li{width:100%;padding:14px 20px;border-top:1px solid var(--line)}
+    .menu-grid{grid-template-columns:1fr}
+    .page-hero{padding:56px 0 40px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="hurikanes.html" class="logo" aria-label="Hurikane's home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 3c1 5 6 7 6 13a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .3 2 1.500 3 2.500 3C14 10 14 6 16 3Z" fill="#ff5a1f"/>
+        <path d="M16 15c.6 2.500 3 3.500 3 6.500a3 3 0 0 1-6 0c0-1.500.8-2.500 1.500-3.500.3 1 1 1.500 1.500 1.500-.3-1.500-.3-3 0-4.500Z" fill="#ffb020"/>
+      </svg>
+      <span>HURI</span>KANE'S
+    </a>
+    <nav aria-label="Main">
+      <ul id="navList">
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link current" href="menu.html">Menu</a></li>
+        <li><a class="link current" href="news.html">News</a></li>
+        <li><a class="link current" href="location.html">Location</a></li>
+        <li><a class="link current" href="contact.html">Contact</a></li>
+        <li><a class="btn btn-fire current" style="padding:9px 20px" href="reservation.html">Reserve</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">The full menu</span>
+    <h1>Fresh off the <em>flame</em></h1>
+    <p>Everything is cooked over real fire and seasoned without fear. Share a few starters, then pick your storm.</p>
+    <div class="legend">
+      <span><span class="tag star">Signature</span>House favorite</span>
+      <span><span class="tag hot">Spicy</span>Brings the heat</span>
+      <span><span class="tag">Vegan</span>/ <span class="tag">Vegetarian</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="catbar">
+  <div class="wrap cats" id="cats">
+    <a class="cat active" href="#starters">Starters</a>
+    <a class="cat" href="#grill">From the Grill</a>
+    <a class="cat" href="#sea">Sea &amp; Garden</a>
+    <a class="cat" href="#sides">Sides</a>
+    <a class="cat" href="#drinks">Storm Cocktails</a>
+    <a class="cat" href="#sweet">Sweet Endings</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="menu-sec" id="starters">
+    <div class="sec-head reveal"><h2>Starters</h2><p>Made for sharing. Order a few for the table.</p></div>
+    <div class="menu-grid">
+      <article class="dish reveal"><img src="assets/BUFFALO.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Hurricane Wings</h3><span class="price">$15</span></div><p>Twice-grilled wings tossed in a sweet-heat glaze with lime and toasted sesame.</p><span class="tag hot">Spicy</span><span class="tag star">Signature</span></article>
+      <article class="dish reveal"><img src="assets/nahco.jpg" alt = "spicy nacho" style="width:500px;height:300px;"><div class="dish-top"><h3>Thunder Nachos</h3><span class="price">$13</span></div><p>Melted cheese, pickled jalapeño, pico de gallo and smoky pulled beef over crisp tortilla chips.</p></article>
+      <article class="dish reveal"><img src="assets/cob.jpg" alt = "grilled corn" style="width:500px;height:300px;"><div class="dish-top"><h3>Ember Corn</h3><span class="price">$8</span></div><p>Grilled street corn with lime crema, cotija and chili salt.</p><span class="tag">Vegetarian</span></article>
+      <article class="dish reveal"><img src="assets/pawn.jpg" alt = "prawn skewer" style="width:500px;height:300px;"><div class="dish-top"><h3>Smoked Prawn Skewers</h3><span class="price">$14</span></div><p>Four wood-fired prawns with garlic butter, charred lemon and herb salt.</p></article>
+      <article class="dish reveal"><img src="assets/halloushi.jpg" alt = "halloumi" style="width:500px;height:300px;"><div class="dish-top"><h3>Charred Halloumi</h3><span class="price">$11</span></div><p>Grilled halloumi, honey, chili flakes and warm flatbread.</p><span class="tag">Vegetarian</span></article>
+      <article class="dish reveal"><img src="assets/sourdoh.jpg" alt = "soup with sourdough" style="width:500px;height:300px;"><div class="dish-top"><h3>Gale Soup of the Day</h3><span class="price">$9</span></div><p>Ask your server. Always smoky, always seasonal, served with grilled sourdough.</p></article>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="grill">
+    <div class="sec-head reveal"><h2>From the Grill</h2><p>Oak and charcoal, high heat, no shortcuts. Served with a side of your choice.</p></div>
+    <div class="menu-grid">
+      <article class="dish reveal"><img src="assets/skeletonjoke.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Category 5 Ribeye</h3><span class="price">$34</span></div><p>300g dry-aged ribeye, charred over oak and finished with smoked chili butter.</p><span class="tag star">Signature</span></article>
+      <article class="dish reveal"><img src="assets/with nothing on it.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Smokehouse Burger</h3><span class="price">$18</span></div><p>Double beef patty, aged cheddar, pickled onion and storm sauce on a brioche bun.</p></article>
+      <article class="dish reveal"><img src="assets/halfed.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Fire-Cracked Half Chicken</h3><span class="price">$22</span></div><p>Brined, spatchcocked and grilled with garlic-herb marinade and a sticky pepper glaze.</p><span class="tag hot">Spicy</span></article>
+      <article class="dish reveal"><img src="assets/skeletonjoke2.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Slow-Smoked Short Rib</h3><span class="price">$29</span></div><p>Eight-hour smoked beef rib, lacquered with tamarind BBQ and finished over open flame.</p></article>
+      <article class="dish reveal"><img src="assets/baa.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Tornado Lamb Chops</h3><span class="price">$31</span></div><p>Three cuts of lamb, rosemary and garlic crust, mint chimichurri.</p></article>
+      <article class="dish reveal"><img src="assets/combo.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>The Storm Platter</h3><span class="price">$68</span></div><p>Ribeye, wings, short rib and two sides, built for sharing between two to three people.</p><span class="tag star">For sharing</span></article>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="sea">
+    <div class="sec-head reveal"><h2>Sea &amp; Garden</h2><p>Lighter plates with the same fire-kissed flavor.</p></div>
+    <div class="menu-grid">
+      <article class="dish reveal"><img src="assets/salmo.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Fire-Roasted Salmon</h3><span class="price">$26</span></div><p>Cedar-plank salmon with charred citrus, herb oil and grilled greens.</p></article>
+      <article class="dish reveal"><img src="assets/fih.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Coastline Grilled Fish</h3><span class="price">$24</span></div><p>Catch of the day, banana-leaf wrapped, with sambal verde and steamed rice.</p><span class="tag hot">Spicy</span></article>
+      <article class="dish reveal"><img src="assets/calu.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Smoked Cauliflower Steak</h3><span class="price">$19</span></div><p>Whole-grilled cauliflower, tahini, pomegranate and toasted seeds.</p><span class="tag">Vegan</span></article>
+      <article class="dish reveal"><img src="assets/salad.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Ember Garden Bowl</h3><span class="price">$17</span></div><p>Charred vegetables, grains, avocado and a lime-chili dressing.</p><span class="tag">Vegan</span></article>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="sides">
+    <div class="sec-head reveal"><h2>Sides</h2><p>Add a few. We won't judge.</p></div>
+    <div class="menu-grid">
+      <article class="dish reveal"><img src="assets/salad.jpg" alt = "buffalo wings" style="width:500px;height:300px;"><div class="dish-top"><h3>Gale Fries</h3><span class="price">$7</span></div><p>Crispy fries dusted with smoked paprika, served with garlic aioli.</p><span class="tag">Vegetarian</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Charred Greens</h3><span class="price">$9</span></div><p>Broccolini, garlic, lemon and toasted almonds, seared over open flame.</p><span class="tag">Vegan</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Smoky Mac &amp; Cheese</h3><span class="price">$10</span></div><p>Three-cheese sauce, breadcrumb crust, finished under the broiler.</p><span class="tag">Vegetarian</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Coconut Rice</h3><span class="price">$6</span></div><p>Fragrant steamed rice with toasted coconut and lime leaf.</p><span class="tag">Vegan</span></article>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="drinks">
+    <div class="sec-head reveal"><h2>Storm Cocktails</h2><p>Named after the world's wildest weather. Zero-proof options available.</p></div>
+    <div class="menu-grid">
+      <article class="dish reveal"><div class="dish-top"><h3>The Eye of the Storm</h3><span class="price">$12</span></div><p>Smoked rum, pineapple, lime and a whisper of chili. Calm center, wild finish.</p><span class="tag star">Signature</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Thunderclap</h3><span class="price">$11</span></div><p>Blue curaçao, gin, citrus and sparkling soda with a cloud of sugar foam.</p></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Dark Squall</h3><span class="price">$12</span></div><p>Dark rum, coffee liqueur, vanilla and a touch of smoked salt.</p></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Lightning Strike</h3><span class="price">$11</span></div><p>Tequila, passionfruit, lime and chili rim. Fast, bright, electric.</p><span class="tag hot">Spicy</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Cold Front</h3><span class="price">$7</span></div><p>Mint, cucumber, lime and ginger beer over crushed ice.</p><span class="tag">Zero-proof</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Windswept Lager</h3><span class="price">$6</span></div><p>Crisp local lager, served ice-cold on tap.</p></article>
+    </div>
+  </section>
+
+  <section class="menu-sec" id="sweet">
+    <div class="sec-head reveal"><h2>Sweet Endings</h2><p>Save room. Seriously.</p></div>
+    <div class="menu-grid">
+      <article class="dish reveal"><div class="dish-top"><h3>Molten Lava Cake</h3><span class="price">$10</span></div><p>Dark chocolate cake with a flowing center, served with vanilla bean ice cream.</p><span class="tag star">Signature</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Grilled Pineapple</h3><span class="price">$9</span></div><p>Caramelized pineapple, coconut cream and toasted chili-lime crumble.</p><span class="tag">Vegan</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Smoked Caramel Flan</h3><span class="price">$9</span></div><p>Silky custard under a bittersweet smoked caramel.</p><span class="tag">Vegetarian</span></article>
+      <article class="dish reveal"><div class="dish-top"><h3>Ember S'mores for Two</h3><span class="price">$14</span></div><p>Toast your own marshmallows over a tabletop flame with chocolate and biscuits.</p><span class="tag">For sharing</span></article>
+      <article class="dish"><div class="dish-top"><h3>Chocolate Dipped Sunday</h3><span class="price">$4</span></div><p>Soft served ice cream dipped in chocolate.</p></article>
+      <article class="dish"><div class="dish-top"><h3>Triple Stacked Waffles</h3><span class="price">$4</span></div><p>Three waffles stacked, topped with ice cream and coverd with syrup.</p></article>
+    </div>
+  </section>
+
+  
+<section class="cta-band">
+  <div class="wrap cta-box">
+    <div class="reveal">
+      <span class="eyebrow">Hungry yet?</span>
+      <h2>Save your table</h2>
+      <p>Fires are lit from 11:00 every day. Reserve ahead for Friday Storm Night.</p>
+    </div>
+    <a href="hurikanes.html#reserve" class="btn btn-fire reveal">Reserve a table</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Hurikane's. All rights reserved.</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="Facebook">Facebook</a>
+      <a href="#" aria-label="TikTok">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const navList = document.getElementById('navList');
+  burger.addEventListener('click', () => {
+    const open = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Highlight active category while scrolling
+  const cats = [...document.querySelectorAll('.cat')];
+  const sections = cats.map(c => document.querySelector(c.getAttribute('href')));
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        cats.forEach(c => c.classList.toggle('active', c.getAttribute('href') === '#' + e.target.id));
+        const active = document.querySelector('.cat.active');
+        const bar = document.getElementById('cats');
+        if (active && bar) {
+          // Scroll only the category bar sideways, never the page itself
+          bar.scrollTo({ left: active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  sections.forEach(s => s && spy.observe(s));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
